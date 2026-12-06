@@ -138,20 +138,23 @@
     @media(max-width:600px){.farmpro-video-grid{grid-template-columns:1fr}.farmpro-video-card{padding:20px}}
   </style>
   <style id="farmpro-comic-styles">
-    .farmpro-comic{background:#f3f8f5;padding:clamp(36px,6vw,72px) 0;scroll-margin-top:80px}
+    .farmpro-comic{--comic-paper:#faf7ef;--comic-ink:#14243c;--comic-green:#48643c;--comic-muted:#4d5660;background:var(--comic-paper);color:var(--comic-ink);padding:clamp(36px,6vw,72px) 0;scroll-margin-top:80px}
     .farmpro-comic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"intro art" "action art";gap:18px clamp(26px,5vw,68px);max-width:920px}
     .farmpro-comic-intro{grid-area:intro;align-self:end}
-    .farmpro-comic-intro h2{margin:.35em 0 .45em;line-height:1.25}
-    .farmpro-comic-intro .lead{margin:0}
+    .farmpro-comic .eyebrow{color:var(--comic-green)}
+    .farmpro-comic-intro h2{margin:.35em 0 .45em;line-height:1.25;color:var(--comic-ink)}
+    .farmpro-comic-intro .lead{margin:0;color:var(--comic-muted)}
     .farmpro-comic-action{grid-area:action;align-self:start}
-    .farmpro-comic-action .farmpro-comic-next{display:block;margin-top:12px;color:#1663a7;text-decoration:underline;text-underline-offset:3px}
-    .farmpro-comic--second{background:#fbf8ef}
+    .farmpro-comic .btn-primary{background:var(--comic-ink);color:#fff;box-shadow:0 8px 20px #14243c25}
+    .farmpro-comic .btn-primary:hover{background:#233b55}
+    .farmpro-comic-action .farmpro-comic-next{display:block;margin-top:12px;color:var(--comic-green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .farmpro-comic--second{border-top:1px solid #dbddca}
     #video-settlement{scroll-margin-top:100px}
     .farmpro-comic-art{grid-area:art;margin:0;text-align:center}
-    .farmpro-comic-art a{display:block;border-radius:14px;overflow:hidden;background:#faf7ee;box-shadow:0 10px 28px #17303a20}
-    .farmpro-comic-art a:focus-visible{outline:3px solid #1976d2;outline-offset:4px}
+    .farmpro-comic-art a{display:block;border-radius:14px;overflow:hidden;background:var(--comic-paper);box-shadow:0 10px 28px #14243c20}
+    .farmpro-comic a:focus-visible{outline:3px solid var(--comic-green);outline-offset:4px}
     .farmpro-comic-art img{display:block;width:100%;height:auto}
-    .farmpro-comic-art figcaption{margin-top:7px;font-size:.84rem;color:#52616c}
+    .farmpro-comic-art figcaption{margin-top:7px;font-size:.84rem;color:var(--comic-muted)}
     @media(max-width:680px){
       .farmpro-comic-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "art" "action";gap:16px}
       .farmpro-comic-action{text-align:center}
