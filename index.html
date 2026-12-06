@@ -137,6 +137,23 @@
     @media(max-width:1000px){.farmpro-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.farmpro-video-grid{grid-template-columns:1fr}.farmpro-video-card{padding:20px}}
   </style>
+  <style id="farmpro-comic-styles">
+    .farmpro-comic{background:#f3f8f5;padding:clamp(36px,6vw,72px) 0;scroll-margin-top:80px}
+    .farmpro-comic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"intro art" "action art";gap:18px clamp(26px,5vw,68px);max-width:920px}
+    .farmpro-comic-intro{grid-area:intro;align-self:end}
+    .farmpro-comic-intro h2{margin:.35em 0 .45em;line-height:1.25}
+    .farmpro-comic-intro .lead{margin:0}
+    .farmpro-comic-action{grid-area:action;align-self:start}
+    .farmpro-comic-art{grid-area:art;margin:0;text-align:center}
+    .farmpro-comic-art a{display:block;border-radius:14px;overflow:hidden;background:#faf7ee;box-shadow:0 10px 28px #17303a20}
+    .farmpro-comic-art a:focus-visible{outline:3px solid #1976d2;outline-offset:4px}
+    .farmpro-comic-art img{display:block;width:100%;height:auto}
+    .farmpro-comic-art figcaption{margin-top:7px;font-size:.84rem;color:#52616c}
+    @media(max-width:680px){
+      .farmpro-comic-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "art" "action";gap:16px}
+      .farmpro-comic-action{text-align:center}
+    }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -208,6 +225,25 @@
     <div class="hero-landscape" aria-hidden="true">
       <div class="hill hill-a"></div>
       <div class="hill hill-b"></div>
+    </div>
+  </section>
+
+  <section class="section farmpro-comic" id="comic" aria-labelledby="comic-title">
+    <div class="container farmpro-comic-grid">
+      <div class="farmpro-comic-intro">
+        <span class="eyebrow">４コマで見るFarmPro</span>
+        <h2 id="comic-title">分娩予定、どこに書いたっけ？</h2>
+        <p class="lead">ノートを探さなくても、牛ごとの履歴や分娩予定を手元のスマホで確認できます。</p>
+      </div>
+      <figure class="farmpro-comic-art">
+        <a href="farmpro-comic-calving.webp" aria-label="４コマ漫画を拡大して読む">
+          <img src="farmpro-comic-calving.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 農家が何冊ものノートをめくる。2 分娩予定が見つからない。3 FarmProを開いてスマホで確認できた。4 牛舎でも予定を確認できることに安心する。" />
+        </a>
+        <figcaption>画像を押すと拡大できます。</figcaption>
+      </figure>
+      <div class="farmpro-comic-action">
+        <a class="btn btn-primary" href="#start">無料で始める方法を見る</a>
+      </div>
     </div>
   </section>
 
