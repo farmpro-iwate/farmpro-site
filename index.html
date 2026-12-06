@@ -26,13 +26,19 @@
   <link rel="stylesheet" href="styles.css?v=20260920-final" />
   <link rel="stylesheet" href="analysis.css?v=20261108" />
   <style id="line-signup-entry-styles">
+    .hero .hero-signup{margin-top:20px;width:min(100%,390px)}
+    .hero .hero-signup summary{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45em;list-style:none;min-height:50px;text-align:center}
+    .hero .hero-signup summary::-webkit-details-marker{display:none}
+    .hero .hero-signup summary:focus-visible{outline:2px solid #1976d2;outline-offset:4px}
+    .hero .hero-signup summary span{display:inline-block}
+    .hero .hero-signup[open] summary span{transform:rotate(90deg)}
+    .hero .hero-signup[open] .hero-actions{margin-top:12px}
     .hero .hero-copy .hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:min(100%,390px);margin:20px 0 0}
     .hero .hero-actions .btn{display:flex;justify-content:center;align-items:center;min-height:48px;text-align:center;padding:6px 14px}
     .hero .hero-actions .line-signup-cta{background:#fff;color:#265a40;border-color:#b8d5c3;box-shadow:none}
     .hero .hero-actions .line-signup-cta:hover{background:#edf6ef;border-color:#749e83}
     .hero .signup-care-note,.farmpro-access-note{font-size:.84rem;line-height:1.6;color:#526477;margin:9px 0 0;max-width:42ch}
     .hero .hero-lead{font-size:1rem;line-height:1.65;margin:12px 0 0}
-    .hero .hero-demo-link{font-size:.92rem;font-weight:700;color:#245d8f;text-decoration:underline;text-underline-offset:3px;margin-top:13px}
     .farmpro-access{padding:20px 0;background:#fff;border-block:1px solid #e2eaf2}
     .farmpro-access-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;align-items:start}
     .farmpro-access-card{min-width:0}
@@ -42,7 +48,7 @@
     .farmpro-access-note{margin:3px 0 0;max-width:unset}
     .app-store-download-link{display:inline-block;width:min(100%,142px);border-radius:7px}
     .app-store-download-link img{display:block;width:100%;height:auto}
-    .farmpro-access a:focus-visible,.hero .hero-demo-link:focus-visible{outline:2px solid #1976d2;outline-offset:3px}
+    .farmpro-access a:focus-visible{outline:2px solid #1976d2;outline-offset:3px}
     @media(max-width:560px){.farmpro-access-grid{grid-template-columns:1fr;gap:16px}}
   </style>
   <style id="pc-free-guide-styles">
@@ -198,12 +204,14 @@
         <p class="farmer-made">和牛繁殖農家が作った管理アプリ</p>
         <h1>牛の記録も、分娩予定も、スマホで。</h1>
         <p class="hero-lead">繁殖雌牛10頭まで無料。クレジットカード不要。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary hero-cta" href="https://app.farmpro-app.jp/register"><span class="free-cta-label free-cta-default">メールで無料登録</span><span class="free-cta-label free-cta-desktop">このPCで無料版を始める</span> <span aria-hidden="true">›</span></a>
-          <a class="btn line-signup-cta" href="https://app.farmpro-app.jp/api/auth/line/start">LINEで無料登録 <span aria-hidden="true">›</span></a>
-        </div>
-        <p class="signup-care-note">メールとLINEはどちらか一方で登録してください。</p>
-        <a class="hero-demo-link" href="demo.html">登録せずに画面の見本を見る</a>
+        <details class="hero-signup">
+          <summary class="btn btn-primary">無料で始める <span aria-hidden="true">›</span></summary>
+          <div class="hero-actions">
+            <a class="btn btn-outline" href="https://app.farmpro-app.jp/register">メールで無料登録</a>
+            <a class="btn line-signup-cta" href="https://app.farmpro-app.jp/api/auth/line/start">LINEで無料登録</a>
+          </div>
+          <p class="signup-care-note">メールとLINEはどちらか一方で登録してください。</p>
+        </details>
       </div>
 
       <div class="hero-product" aria-label="FarmProの画面と利用イメージ">
