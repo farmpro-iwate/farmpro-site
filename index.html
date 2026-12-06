@@ -35,6 +35,12 @@
     .hero .login-options {display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:8px;}
     .hero .login-options a {font-size:.92rem;font-weight:700;color:#1663a7;text-underline-offset:3px;}
     .hero .login-options a:focus-visible {outline:3px solid #1976d2;outline-offset:3px;}
+    .app-store-download{margin-top:24px}
+    .app-store-download .signup-section-title{margin-top:0}
+    .app-store-download-link{display:inline-flex;flex-direction:column;align-items:center;gap:6px;width:min(100%,270px);padding:7px;border-radius:12px;text-decoration:none;color:#1663a7;font-size:.82rem;font-weight:700;text-align:center}
+    .app-store-download-link img{display:block;width:min(100%,250px);height:auto;min-height:54px;object-fit:contain}
+    .app-store-download-link:focus-visible{outline:3px solid #1976d2;outline-offset:3px}
+    .app-store-download .signup-care-note{margin-top:5px}
   </style>
   <style id="pc-free-guide-styles">
     /* Keep the existing registration route; only the desktop guidance changes. */
@@ -171,6 +177,14 @@
           <a href="https://app.farmpro-app.jp/api/auth/line/start">LINEでログイン</a>
         </div>
         <p class="signup-care-note">すでにお使いの方は、新規登録せず、登録した方法でログインしてください。</p>
+        <div class="app-store-download" aria-label="iPhoneアプリをダウンロード">
+          <p class="signup-section-title">iPhoneをご利用の方</p>
+          <a class="app-store-download-link" href="https://apps.apple.com/jp/app/id6837156982" target="_blank" rel="noopener noreferrer" aria-label="App Storeで繁殖Farm Proを開く">
+            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" alt="App Storeからダウンロード" width="250" height="83" loading="lazy" />
+            <span>App Storeで繁殖Farm Proを開く</span>
+          </a>
+          <p class="signup-care-note">iOSアプリは既存アカウントでログインできます。初めての方は上記の無料登録からお申し込みください。</p>
+        </div>
         <p class="microcopy">繁殖雌牛10頭まで無料。クレジットカード不要。</p>
       </div>
 
