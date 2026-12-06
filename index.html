@@ -144,6 +144,9 @@
     .farmpro-comic-intro h2{margin:.35em 0 .45em;line-height:1.25}
     .farmpro-comic-intro .lead{margin:0}
     .farmpro-comic-action{grid-area:action;align-self:start}
+    .farmpro-comic-action .farmpro-comic-next{display:block;margin-top:12px;color:#1663a7;text-decoration:underline;text-underline-offset:3px}
+    .farmpro-comic--second{background:#fbf8ef}
+    #video-settlement{scroll-margin-top:100px}
     .farmpro-comic-art{grid-area:art;margin:0;text-align:center}
     .farmpro-comic-art a{display:block;border-radius:14px;overflow:hidden;background:#faf7ee;box-shadow:0 10px 28px #17303a20}
     .farmpro-comic-art a:focus-visible{outline:3px solid #1976d2;outline-offset:4px}
@@ -231,7 +234,7 @@
   <section class="section farmpro-comic" id="comic" aria-labelledby="comic-title">
     <div class="container farmpro-comic-grid">
       <div class="farmpro-comic-intro">
-        <span class="eyebrow">４コマで見るFarmPro</span>
+        <span class="eyebrow">４コマで見るFarmPro｜第１話</span>
         <h2 id="comic-title">分娩予定、どこに書いたっけ？</h2>
         <p class="lead">ノートを探さなくても、牛ごとの履歴や分娩予定を手元のスマホで確認できます。</p>
       </div>
@@ -243,6 +246,26 @@
       </figure>
       <div class="farmpro-comic-action">
         <a class="btn btn-primary" href="#start">無料で始める方法を見る</a>
+        <a class="farmpro-comic-next" href="#comic-settlement">第２話「販売精算」へ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section farmpro-comic farmpro-comic--second" id="comic-settlement" aria-labelledby="comic-settlement-title">
+    <div class="container farmpro-comic-grid">
+      <div class="farmpro-comic-intro">
+        <span class="eyebrow">４コマで見るFarmPro｜第２話</span>
+        <h2 id="comic-settlement-title">子牛を売ったあと、何を記録する？</h2>
+        <p class="lead">販売精算書をスマホで撮影して入力を補助。内容を確認してから、売上や手数料などの経費を記録します。</p>
+      </div>
+      <figure class="farmpro-comic-art">
+        <a href="farmpro-comic-settlement.webp" aria-label="第２話の４コマ漫画を拡大して読む">
+          <img src="farmpro-comic-settlement.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 子牛の販売精算書が届く。2 手数料も残そうと考える。3 精算書をスマホで撮る。4 内容を照らし合わせ、売上と経費を記録する。" />
+        </a>
+        <figcaption>画像を押すと拡大できます。</figcaption>
+      </figure>
+      <div class="farmpro-comic-action">
+        <a class="btn btn-primary" href="#video-settlement">精算書の操作動画を見る</a>
       </div>
     </div>
   </section>
@@ -469,7 +492,7 @@
           <div class="farmpro-video-player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/ecuoz-iw-dE" title="紙の牛台帳をスマホへのYouTube Shorts" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <a class="farmpro-video-watch" href="https://youtube.com/shorts/ecuoz-iw-dE" target="_blank" rel="noopener noreferrer">YouTube Shortsで見る <span aria-hidden="true">›</span></a>
         </article>
-        <article class="farmpro-video-card">
+        <article class="farmpro-video-card" id="video-settlement">
           <span class="farmpro-video-number">02｜AIで入力補助</span>
           <h3>販売精算書から売上・経費を記録</h3>
           <p>精算書を読み取り、確認した内容を売上・控除・経費につなげる操作を紹介します。</p>
