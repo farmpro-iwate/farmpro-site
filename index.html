@@ -168,7 +168,13 @@
     .farmpro-comic-more{max-width:920px;margin-top:20px}
     .farmpro-comic-more summary{cursor:pointer;color:var(--comic-green);font-weight:700;padding:10px 0;width:fit-content}
     .farmpro-comic-more summary:focus-visible{outline:3px solid var(--comic-green);outline-offset:4px}
-    .farmpro-comic--second{border-top:1px solid #dbddca;margin-top:12px;padding-top:clamp(24px,4vw,44px);scroll-margin-top:100px}
+    .farmpro-comic-episode{border-top:1px solid #dbddca;scroll-margin-top:100px}
+    .farmpro-comic-episode summary{width:auto;padding:13px 4px;color:var(--comic-ink)}
+    .farmpro-comic-episode summary span{color:var(--comic-green);margin-right:.5em}
+    .farmpro-comic-episode .farmpro-comic-grid{padding:14px 0 28px}
+    .farmpro-comic-episode .farmpro-comic-grid--no-action{grid-template-areas:"intro art";align-items:center}
+    .farmpro-comic-episode .farmpro-comic-grid--no-action .farmpro-comic-intro{align-self:center}
+    @media(max-width:680px){.farmpro-comic-episode .farmpro-comic-grid--no-action{grid-template-areas:"intro" "art"}}
     #video-settlement{scroll-margin-top:100px}
     .farmpro-comic-art{grid-area:art;margin:0;text-align:center}
     .farmpro-comic-art a{display:block;border-radius:14px;overflow:hidden;background:var(--comic-paper);box-shadow:0 10px 28px #14243c20}
@@ -278,22 +284,70 @@
     </div>
     <details class="container farmpro-comic-more" id="comic-more">
       <summary>ほかの4コマを見る</summary>
-      <article class="farmpro-comic-grid farmpro-comic--second" id="comic-settlement" aria-labelledby="comic-settlement-title">
-        <div class="farmpro-comic-intro">
-          <span class="eyebrow">４コマで見るFarmPro｜第２話</span>
-          <h2 id="comic-settlement-title">子牛を売ったあと、何を記録する？</h2>
-          <p class="lead">販売精算書をスマホで撮影して入力を補助。内容を確認してから、売上や手数料などの経費を記録します。</p>
-        </div>
-        <figure class="farmpro-comic-art">
-          <a href="farmpro-comic-settlement.webp" aria-label="第２話の４コマ漫画を拡大して読む">
-            <img src="farmpro-comic-settlement.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 子牛の販売精算書が届く。2 手数料も残そうと考える。3 精算書をスマホで撮る。4 内容を照らし合わせ、売上と経費を記録する。" />
-          </a>
-          <figcaption>画像を押すと拡大できます。</figcaption>
-        </figure>
-        <div class="farmpro-comic-action">
-          <a class="btn btn-primary" href="#video-settlement">精算書の操作動画を見る</a>
-        </div>
-      </article>
+      <details class="farmpro-comic-episode" name="farmpro-comic-episodes" id="comic-settlement">
+        <summary><span>第2話</span>子牛を売ったあと、何を記録する？</summary>
+        <article class="farmpro-comic-grid" aria-labelledby="comic-settlement-title">
+          <div class="farmpro-comic-intro">
+            <span class="eyebrow">４コマで見るFarmPro｜第２話</span>
+            <h2 id="comic-settlement-title">子牛を売ったあと、何を記録する？</h2>
+            <p class="lead">販売精算書をスマホで撮影して入力を補助。内容を確認してから、売上や手数料などの経費を記録します。</p>
+          </div>
+          <figure class="farmpro-comic-art">
+            <a href="farmpro-comic-settlement.webp" aria-label="第２話の４コマ漫画を拡大して読む">
+              <img src="farmpro-comic-settlement.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 子牛の販売精算書が届く。2 手数料も残そうと考える。3 精算書をスマホで撮る。4 内容を照らし合わせ、売上と経費を記録する。" />
+            </a>
+            <figcaption>画像を押すと拡大できます。</figcaption>
+          </figure>
+          <div class="farmpro-comic-action">
+            <a class="btn btn-primary" href="#video-settlement">精算書の操作動画を見る</a>
+          </div>
+        </article>
+      </details>
+      <details class="farmpro-comic-episode" name="farmpro-comic-episodes" id="comic-pregnancy-cost">
+        <summary><span>第3話</span>先生、今日。請求書、来月。</summary>
+        <article class="farmpro-comic-grid farmpro-comic-grid--no-action" aria-labelledby="comic-pregnancy-cost-title">
+          <div class="farmpro-comic-intro">
+            <h2 id="comic-pregnancy-cost-title">先生、今日。請求書、来月。</h2>
+            <p class="lead">妊娠鑑定の結果はその日に記録。費用は未確定のまま残し、請求書が届いてから入力できます。</p>
+          </div>
+          <figure class="farmpro-comic-art">
+            <a href="farmpro-comic-pregnancy-cost.webp" aria-label="第3話の４コマ漫画を拡大して読む">
+              <img src="farmpro-comic-pregnancy-cost.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 妊娠鑑定が終わる。2 請求書は来月と気づく。3 スマホで鑑定を先に記録する。4 金額はまだ知らないと牛に笑いかける。" />
+            </a>
+            <figcaption>画像を押すと拡大できます。</figcaption>
+          </figure>
+        </article>
+      </details>
+      <details class="farmpro-comic-episode" name="farmpro-comic-episodes" id="comic-treatment">
+        <summary><span>第4話</span>あの牛、前にも治療したっけ？</summary>
+        <article class="farmpro-comic-grid farmpro-comic-grid--no-action" aria-labelledby="comic-treatment-title">
+          <div class="farmpro-comic-intro">
+            <h2 id="comic-treatment-title">あの牛、前にも治療したっけ？</h2>
+            <p class="lead">個体カルテで、牛ごとに過去の治療記録を確認できます。</p>
+          </div>
+          <figure class="farmpro-comic-art">
+            <a href="farmpro-comic-treatment.webp" aria-label="第4話の４コマ漫画を拡大して読む">
+              <img src="farmpro-comic-treatment.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 牛を見て以前の治療を思い出そうとする。2 ノートを探す。3 スマホでこの牛の治療履歴を見つける。4 牛のほうが覚えていそうだと冗談を言う。" />
+            </a>
+            <figcaption>画像を押すと拡大できます。</figcaption>
+          </figure>
+        </article>
+      </details>
+      <details class="farmpro-comic-episode" name="farmpro-comic-episodes" id="comic-breeding">
+        <summary><span>第5話</span>種付けは書いた。次の予定は？</summary>
+        <article class="farmpro-comic-grid farmpro-comic-grid--no-action" aria-labelledby="comic-breeding-title">
+          <div class="farmpro-comic-intro">
+            <h2 id="comic-breeding-title">種付けは書いた。次の予定は？</h2>
+            <p class="lead">種付けを記録すると、その牛の妊娠鑑定の予定を確認できます。</p>
+          </div>
+          <figure class="farmpro-comic-art">
+            <a href="farmpro-comic-breeding.webp" aria-label="第5話の４コマ漫画を拡大して読む">
+              <img src="farmpro-comic-breeding.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 スマホで種付けを記録する。2 次の予定を思い出そうとする。3 スマホで妊娠鑑定の予定を確認する。4 ほうきを持って牛舎の掃除に取りかかる。" />
+            </a>
+            <figcaption>画像を押すと拡大できます。</figcaption>
+          </figure>
+        </article>
+      </details>
     </details>
   </section>
 
@@ -730,9 +784,11 @@
 <script>
   (() => {
     const revealEpisode = () => {
-      if (location.hash !== '#comic-settlement') return;
+      const episode = document.getElementById(location.hash.slice(1));
+      if (!episode || !episode.matches('details.farmpro-comic-episode')) return;
       document.getElementById('comic-more').open = true;
-      requestAnimationFrame(() => document.getElementById('comic-settlement').scrollIntoView());
+      episode.open = true;
+      requestAnimationFrame(() => episode.scrollIntoView());
     };
     revealEpisode();
     window.addEventListener('hashchange', revealEpisode);
