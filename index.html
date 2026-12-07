@@ -165,8 +165,10 @@
     .farmpro-comic-action{grid-area:action;align-self:start}
     .farmpro-comic .btn-primary{background:var(--comic-ink);color:#fff;box-shadow:0 8px 20px #14243c25}
     .farmpro-comic .btn-primary:hover{background:#233b55}
-    .farmpro-comic-action .farmpro-comic-next{display:block;margin-top:12px;color:var(--comic-green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-    .farmpro-comic--second{border-top:1px solid #dbddca}
+    .farmpro-comic-more{max-width:920px;margin-top:20px}
+    .farmpro-comic-more summary{cursor:pointer;color:var(--comic-green);font-weight:700;padding:10px 0;width:fit-content}
+    .farmpro-comic-more summary:focus-visible{outline:3px solid var(--comic-green);outline-offset:4px}
+    .farmpro-comic--second{border-top:1px solid #dbddca;margin-top:12px;padding-top:clamp(24px,4vw,44px);scroll-margin-top:100px}
     #video-settlement{scroll-margin-top:100px}
     .farmpro-comic-art{grid-area:art;margin:0;text-align:center}
     .farmpro-comic-art a{display:block;border-radius:14px;overflow:hidden;background:var(--comic-paper);box-shadow:0 10px 28px #14243c20}
@@ -272,28 +274,27 @@
       </figure>
       <div class="farmpro-comic-action">
         <a class="btn btn-primary" href="#start">無料で始める方法を見る</a>
-        <a class="farmpro-comic-next" href="#comic-settlement">第２話「販売精算」へ</a>
       </div>
     </div>
-  </section>
-
-  <section class="section farmpro-comic farmpro-comic--second" id="comic-settlement" aria-labelledby="comic-settlement-title">
-    <div class="container farmpro-comic-grid">
-      <div class="farmpro-comic-intro">
-        <span class="eyebrow">４コマで見るFarmPro｜第２話</span>
-        <h2 id="comic-settlement-title">子牛を売ったあと、何を記録する？</h2>
-        <p class="lead">販売精算書をスマホで撮影して入力を補助。内容を確認してから、売上や手数料などの経費を記録します。</p>
-      </div>
-      <figure class="farmpro-comic-art">
-        <a href="farmpro-comic-settlement.webp" aria-label="第２話の４コマ漫画を拡大して読む">
-          <img src="farmpro-comic-settlement.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 子牛の販売精算書が届く。2 手数料も残そうと考える。3 精算書をスマホで撮る。4 内容を照らし合わせ、売上と経費を記録する。" />
-        </a>
-        <figcaption>画像を押すと拡大できます。</figcaption>
-      </figure>
-      <div class="farmpro-comic-action">
-        <a class="btn btn-primary" href="#video-settlement">精算書の操作動画を見る</a>
-      </div>
-    </div>
+    <details class="container farmpro-comic-more" id="comic-more">
+      <summary>ほかの4コマを見る</summary>
+      <article class="farmpro-comic-grid farmpro-comic--second" id="comic-settlement" aria-labelledby="comic-settlement-title">
+        <div class="farmpro-comic-intro">
+          <span class="eyebrow">４コマで見るFarmPro｜第２話</span>
+          <h2 id="comic-settlement-title">子牛を売ったあと、何を記録する？</h2>
+          <p class="lead">販売精算書をスマホで撮影して入力を補助。内容を確認してから、売上や手数料などの経費を記録します。</p>
+        </div>
+        <figure class="farmpro-comic-art">
+          <a href="farmpro-comic-settlement.webp" aria-label="第２話の４コマ漫画を拡大して読む">
+            <img src="farmpro-comic-settlement.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="４コマ漫画。1 子牛の販売精算書が届く。2 手数料も残そうと考える。3 精算書をスマホで撮る。4 内容を照らし合わせ、売上と経費を記録する。" />
+          </a>
+          <figcaption>画像を押すと拡大できます。</figcaption>
+        </figure>
+        <div class="farmpro-comic-action">
+          <a class="btn btn-primary" href="#video-settlement">精算書の操作動画を見る</a>
+        </div>
+      </article>
+    </details>
   </section>
 
   <section class="section ai-section" id="ai">
@@ -726,5 +727,16 @@
     <span>© 2026 FarmPro</span>
   </div>
 </footer>
+<script>
+  (() => {
+    const revealEpisode = () => {
+      if (location.hash !== '#comic-settlement') return;
+      document.getElementById('comic-more').open = true;
+      requestAnimationFrame(() => document.getElementById('comic-settlement').scrollIntoView());
+    };
+    revealEpisode();
+    window.addEventListener('hashchange', revealEpisode);
+  })();
+</script>
 </body>
 </html>
