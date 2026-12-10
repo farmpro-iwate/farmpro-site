@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="styles.css?v=20260920-final" />
   <link rel="stylesheet" href="analysis.css?v=20261108" />
   <style id="line-signup-entry-styles">
+    #free-signup{scroll-margin-top:90px}
     .hero .hero-signup{margin-top:20px;width:min(100%,390px)}
     .hero .hero-signup summary{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45em;list-style:none;min-height:50px;text-align:center}
     .hero .hero-signup summary::-webkit-details-marker{display:none}
@@ -219,7 +220,7 @@
         <h1>牛の記録も、分娩予定も、スマホで。</h1>
         <p class="hero-lead">繁殖雌牛10頭まで無料。クレジットカード不要。</p>
         <details class="hero-signup">
-          <summary class="btn btn-primary">無料で始める <span aria-hidden="true">›</span></summary>
+          <summary id="free-signup" class="btn btn-primary">無料で始める <span aria-hidden="true">›</span></summary>
           <div class="hero-actions">
             <a class="btn btn-outline" href="https://app.farmpro-app.jp/register">メールで無料登録</a>
             <a class="btn line-signup-cta" href="https://app.farmpro-app.jp/api/auth/line/start">LINEで無料登録</a>
@@ -263,11 +264,10 @@
       </div>
       <div class="farmpro-access-card">
         <h2 class="farmpro-access-title">iPhoneアプリ</h2>
-        <p class="farmpro-access-note"><a href="https://app.farmpro-app.jp/register">初めての方：無料アカウント登録</a></p>
         <a class="app-store-download-link" href="https://apps.apple.com/jp/app/id6837156982" target="_blank" rel="noopener noreferrer" aria-label="App Storeで繁殖Farm Proを開く">
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" alt="App Storeからダウンロード" width="250" height="83" loading="lazy" />
         </a>
-        <p class="farmpro-access-note">アプリでは、登録したメールアドレスでログインしてください。</p>
+        <p class="farmpro-access-note">新規登録は、このサイトの<a href="#free-signup">「無料で始める」</a>から「メールで無料登録」を選んでください。</p>
       </div>
       <div class="farmpro-access-card" id="android-test" style="grid-column:1 / -1" aria-labelledby="android-test-title">
         <h2 class="farmpro-access-title" id="android-test-title">Android版の先行テスター募集</h2>
