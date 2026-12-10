@@ -1,0 +1,19 @@
+{
+  "name": "繁殖Farm Pro 販売サイト",
+  "short_name": "FarmPro 販売サイト",
+  "lang": "ja",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "theme_color": "#1976d2",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/farmpro-site-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
