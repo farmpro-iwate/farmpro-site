@@ -50,10 +50,8 @@
     .farmpro-access-links{display:flex;gap:5px 16px;flex-wrap:wrap}
     .farmpro-access-links a,.farmpro-access-note a{font-size:.88rem;font-weight:700;color:#245d8f;text-decoration:underline;text-underline-offset:3px}
     .farmpro-access-note{margin:3px 0 0;max-width:unset}
-    .farmpro-iphone-steps{display:grid;gap:6px;width:fit-content;max-width:100%;margin:8px 0}
-    .farmpro-iphone-steps a{display:block;padding:10px 12px;border:1px solid #b9cfe0;border-radius:8px;color:#245d8f;font-size:.88rem;line-height:1.45;font-weight:800}
-    .farmpro-iphone-steps .farmpro-iphone-primary{background:#245d8f;border-color:#245d8f;color:#fff}
-    .farmpro-iphone-steps a:hover{text-decoration:underline}
+    .app-store-download-link{display:block;width:min(100%,142px);margin-top:6px;border-radius:7px}
+    .app-store-download-link img{display:block;width:100%;height:auto}
     .farmpro-access a:focus-visible{outline:2px solid #1976d2;outline-offset:3px}
     @media(max-width:560px){.farmpro-access-grid{grid-template-columns:1fr;gap:16px}}
   </style>
@@ -264,13 +262,12 @@
         <p class="farmpro-access-note">新規登録せず、登録した方法でログインしてください。</p>
       </div>
       <div class="farmpro-access-card">
-        <h2 class="farmpro-access-title">iPhoneで初めて使う方</h2>
-        <div class="farmpro-iphone-steps">
-          <a class="farmpro-iphone-primary" href="https://app.farmpro-app.jp/register">① Webで無料アカウントを作る</a>
-          <a href="https://apps.apple.com/jp/app/id6837156982" target="_blank" rel="noopener noreferrer">② App Storeでアプリを入れる</a>
-        </div>
-        <p class="farmpro-access-note">登録したメールアドレスとパスワードで、アプリにログインしてください。</p>
-        <p class="farmpro-access-note">すでにメールで登録済みの方は①は不要です。LINEで登録した方はWeb版をご利用ください。</p>
+        <h2 class="farmpro-access-title">iPhoneアプリ</h2>
+        <p class="farmpro-access-note">初めての方は、先にWebで<a href="https://app.farmpro-app.jp/register">メール登録</a>してください。</p>
+        <a class="app-store-download-link" href="https://apps.apple.com/jp/app/id6837156982" target="_blank" rel="noopener noreferrer" aria-label="App Storeで繁殖Farm Proを開く">
+          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" alt="App Storeからダウンロード" width="250" height="83" loading="lazy" />
+        </a>
+        <p class="farmpro-access-note">アプリでは、登録したメールアドレスでログインしてください。</p>
       </div>
       <div class="farmpro-access-card" id="android-test" style="grid-column:1 / -1" aria-labelledby="android-test-title">
         <h2 class="farmpro-access-title" id="android-test-title">Android版の先行テスター募集</h2>
