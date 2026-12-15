@@ -12,7 +12,7 @@
 *{box-sizing:border-box}body{margin:0;line-height:1.75}a{color:#125b9c}a:focus-visible{outline:3px solid #1976d2;outline-offset:4px}
 .container{max-width:1040px;margin:auto;padding:0 20px}header{background:white;border-bottom:1px solid #dce6ef}header .container{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px}
 .brand{display:flex;gap:8px;align-items:center;font-weight:900;color:#14243c;text-decoration:none}.brand img{width:32px;height:32px}.header-link{font-weight:700;font-size:.9rem}
-.hero{background:linear-gradient(140deg,#eaf4ff,#fff);padding:64px 0 56px}.eyebrow{color:#48643c;font-weight:900;font-size:.86rem;letter-spacing:.06em}
+.hero{background:linear-gradient(140deg,#eaf4ff,#fff);padding:36px 0 40px}
 h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.3;margin:12px 0 18px}h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.4}h3{font-size:1.12rem;line-height:1.5}
 .lead{font-size:1.08rem;max-width:760px;color:#43596d}.section{padding:48px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card{background:#fff;border:1px solid #dce6ee;border-radius:16px;padding:24px;box-shadow:0 5px 18px #14243c09}
@@ -22,17 +22,22 @@ h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.3;margin:12px 0 18px}h2{font-
 .btn{display:inline-block;background:#1769b5;color:white;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:10px;min-height:48px;text-align:center}
 .btn.secondary{color:#155e9b;background:#eaf3fb}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.note{font-size:.9rem;color:#566c7c}
 footer{border-top:1px solid #dce6ee;background:#fff;padding:26px 0;margin-top:20px}
-@media(max-width:680px){.grid,.compare{grid-template-columns:1fr}.hero{padding:42px 0}.section{padding:32px 0}.card{padding:20px}.actions .btn{width:100%}}
+@media(max-width:680px){.grid,.compare{grid-template-columns:1fr}.hero{padding:28px 0}.section{padding:32px 0}.card{padding:20px}.actions .btn{width:100%}}
 </style>
 </head>
 <body>
 <header><div class="container"><a class="brand" href="/"><img src="/farmpro-site-icon.png" alt="">繁殖Farm Pro</a><a class="header-link" href="/#pricing">料金を見る</a></div></header>
 <main>
 <section class="hero"><div class="container">
-<span class="eyebrow">FARM PRO NEWS</span>
 <h1>新機能・改善のお知らせ</h1>
-<p class="lead">現場での「もっと使いやすく」を少しずつ形に。現在ご利用いただける機能と、これからの開発を分けてお知らせします。</p>
-<p class="note">※機能の提供状況は利用プランやアプリの更新状況によって異なります。</p>
+<h2 id="workstyle-title">牛舎ではスマホで記録。自宅ではPCで確認。</h2>
+<p class="lead">牛舎で気づいたことをその場でスマホに記録。帰宅したらPCの大きな画面で繁殖予定や個体履歴を見直す。Standardのクラウド保存・複数端末同期は、そんな使い方を支えます。</p>
+<div class="grid">
+<article class="card"><span class="tag">牛舎で</span><h3>スマホから記録する</h3><p>発情や授精、治療など、現場で確認した内容をその場で入力。後からノートを探す手間を減らします。</p></article>
+<article class="card"><span class="tag">自宅で</span><h3>PCから確認する</h3><p>同じ農場のデータをPCで確認し、個体ごとの経過や今後の予定を落ち着いて見直せます。</p></article>
+</div>
+<p class="note">※この使い方にはStandard以上の対象機能、同じ農場へのログイン、正常なクラウド同期が必要です。通信・同期状況によってはすぐに反映されない場合があります。Freeの端末内データは自動的に別端末へ共有されません。プラン変更前にバックアップし、同期状態を確認してください。</p>
+<div class="actions"><a class="btn" href="https://app.farmpro-app.jp/paid-plan?plan=standard">Standard版の内容・申込方法を見る</a></div>
 </div></section>
 <section class="section"><div class="container"><h2>現在のFarm Proでできること</h2>
 <div class="grid">
@@ -44,17 +49,6 @@ footer{border-top:1px solid #dce6ee;background:#fff;padding:26px 0;margin-top:20
 <section class="section" style="background:#edf4fa"><div class="container"><h2>開発中の機能</h2>
 <div class="card"><span class="tag future">開発中・提供開始前</span><h3>牛房QR・個体QRによる管理</h3>
 <p>牛房や個体のQRコードから、対象の牛を探し、カルテや活動記録へ進める機能を開発しています。現在の正式提供や利用開始をお約束するものではありません。提供時期・対象プラン・追加料金は確定情報として別途お知らせします。</p></div>
-</div></section>
-<section class="section" aria-labelledby="workstyle-title"><div class="container">
-<span class="eyebrow">STANDARDの活用例</span>
-<h2 id="workstyle-title">牛舎ではスマホ。自宅ではPC。<br>同じ農場の記録を確認。</h2>
-<p class="lead">牛舎で気づいたことをその場でスマホに記録。帰宅したらPCの大きな画面で繁殖予定や個体履歴を見直す。Standardのクラウド保存・複数端末同期は、そんな使い方を支えます。</p>
-<div class="grid">
-<article class="card"><span class="tag">牛舎で</span><h3>スマホから記録する</h3><p>発情や授精、治療など、現場で確認した内容をその場で入力。後からノートを探す手間を減らします。</p></article>
-<article class="card"><span class="tag">自宅で</span><h3>PCから確認する</h3><p>同じ農場のデータをPCで確認し、個体ごとの経過や今後の予定を落ち着いて見直せます。</p></article>
-</div>
-<p class="note">※この使い方にはStandard以上の対象機能、同じ農場へのログイン、正常なクラウド同期が必要です。通信・同期状況によってはすぐに反映されない場合があります。Freeの端末内データは自動的に別端末へ共有されません。プラン変更前にバックアップし、同期状態を確認してください。</p>
-<div class="actions"><a class="btn" href="https://app.farmpro-app.jp/paid-plan?plan=standard">Standard版の内容・申込方法を見る</a></div>
 </div></section>
 <section class="section"><div class="container"><h2>FreeとStandard、何が変わる？</h2>
 <div class="compare">
