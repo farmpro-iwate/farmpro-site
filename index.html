@@ -196,6 +196,27 @@
       .farmpro-comic-action{text-align:center}
     }
   </style>
+  <style id="farmpro-qr-management-styles">
+    #qr-management,#qr-pricing{scroll-margin-top:100px}
+    .farmpro-qr-hero-link{display:inline-block;margin-top:14px;color:#145e9a;font-weight:800;text-underline-offset:4px}
+    .farmpro-qr-hero-link:hover{text-decoration:underline}
+    .farmpro-qr-grid,.farmpro-qr-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .farmpro-qr-card,.farmpro-qr-pricing{background:#fff;border:1px solid #dce5ee;border-radius:20px;padding:clamp(20px,3vw,32px);min-width:0}
+    .farmpro-qr-card h3,.farmpro-qr-pricing h3{color:#183b5b;margin:0 0 12px;font-size:clamp(1.25rem,2.2vw,1.55rem);line-height:1.4}
+    .farmpro-qr-card p,.farmpro-qr-pricing p{color:#4e6070;margin:0 0 12px;line-height:1.8}
+    .farmpro-qr-card p:last-child{margin-bottom:0}
+    .farmpro-qr-card{box-shadow:0 6px 20px rgba(24,66,105,.05)}
+    .farmpro-qr-next{text-align:center;margin-top:24px}
+    .farmpro-qr-pricing{margin-top:32px;border-color:#abc9df}
+    .farmpro-qr-rate{padding:18px 20px;border-radius:14px;background:#f0f6fb;min-width:0}
+    .farmpro-qr-rate dt{color:#183b5b;font-weight:800}
+    .farmpro-qr-rate dd{margin:5px 0 0;color:#183b5b;line-height:1.35}
+    .farmpro-qr-rate strong{font-size:clamp(1.65rem,3vw,2.15rem)}
+    .farmpro-qr-rate small{font-size:.9rem;color:#4e6070}
+    .farmpro-qr-pricing .farmpro-qr-contract-note{font-size:.92rem;margin:16px 0}
+    .farmpro-qr-apply{flex-wrap:wrap;text-align:center;max-width:100%;white-space:normal}
+    @media(max-width:680px){.farmpro-qr-grid,.farmpro-qr-rates{grid-template-columns:1fr;gap:12px}.farmpro-qr-apply{width:100%}}
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -229,6 +250,7 @@
           </div>
           <p class="signup-care-note">メールとLINEはどちらか一方で登録してください。</p>
         </details>
+        <a class="farmpro-qr-hero-link" href="#qr-management">牛房・個体QR管理（有料オプション）を見る</a>
       </div>
 
       <div class="hero-product" aria-label="FarmProの画面と利用イメージ">
@@ -483,6 +505,31 @@
     </div>
   </section>
 
+  <section class="section" id="qr-management" aria-labelledby="qr-management-title">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">QR管理オプション</span>
+        <h2 id="qr-management-title">牛舎でQRを読み取り、<br>その場で牛の記録へ。</h2>
+        <p class="section-intro">牛房や個体のQRコードを発行・印刷して掲示。スマホで読み取ると、対象の牛の情報へすぐに進めます。</p>
+      </div>
+      <div class="farmpro-qr-grid">
+        <article class="farmpro-qr-card">
+          <h3>牛房QR</h3>
+          <p>牛房のQRを読み取って、その牛房にいる牛の一覧を表示。複数頭を飼っている牛房でも、対象の牛を選べます。</p>
+          <p>牛房への配置・移動も確認して登録できます。</p>
+        </article>
+        <article class="farmpro-qr-card">
+          <h3>個体QR</h3>
+          <p>個体のQRを読み取って、その牛のカルテを表示。耳標番号や名号を確認し、繁殖・治療などの活動記録へ進めます。</p>
+          <p>記録の追加・変更・削除は内容を確認して行えます。</p>
+        </article>
+      </div>
+      <div class="farmpro-qr-next">
+        <a class="btn btn-primary" href="#qr-pricing">QR管理オプションの料金を見る</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-soft" id="pricing">
     <div class="container">
       <div class="section-heading">
@@ -512,6 +559,16 @@
         </article>
       </div>
       <p class="pricing-note">銀行振込は年払いにも対応しています。</p>
+      <article class="farmpro-qr-pricing" id="qr-pricing" aria-labelledby="qr-pricing-title">
+        <h3 id="qr-pricing-title">QR管理オプション（Standard・Pro限定）</h3>
+        <p>牛房QR・個体QRの両方を利用できます。本体のプラン料金に別途追加される契約です。Freeでは利用できません。</p>
+        <dl class="farmpro-qr-rates">
+          <div class="farmpro-qr-rate"><dt>クレジットカード月払い</dt><dd><strong>880円</strong> <small>／月（税込）</small></dd></div>
+          <div class="farmpro-qr-rate"><dt>銀行振込年払い</dt><dd><strong>9,680円</strong> <small>／年（税込）</small></dd></div>
+        </dl>
+        <p class="farmpro-qr-contract-note">銀行振込は月払い11か月分の料金で、入金確認から1年間利用できます。Standard・Proをご利用中の農場代表者が申し込めます。</p>
+        <a class="btn btn-primary farmpro-qr-apply" href="https://app.farmpro-app.jp/qr-contract">ログインしてQR管理を申し込む</a>
+      </article>
     </div>
   </section>
 
@@ -680,6 +737,7 @@
       <details><summary>無料版はいつまで使えますか？</summary><p>繁殖雌牛10頭までなら、期間の制限なく無料で利用できます。</p></details>
       <details><summary>自動的に有料になりますか？</summary><p>なりません。有料プランを使う場合は、ご自身で申し込み手続きを行います。</p></details>
       <details><summary>StandardとProの違いは？</summary><p>主な違いは登録できる繁殖雌牛の頭数です。Standardは11〜50頭、Proは51頭以上です。</p></details>
+      <details><summary>無料版でもQR管理を利用できますか？</summary><p>QR管理はStandard・Pro限定の有料追加オプションです。牛房QRと個体QRの両方が利用でき、カード月払い880円（税込）または銀行振込年払い9,680円（税込）から選べます。<a href="#qr-pricing">料金・お申し込みはこちら</a></p></details>
     </div>
   </section>
 
