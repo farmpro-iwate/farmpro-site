@@ -197,6 +197,14 @@
     }
   </style>
   <style id="farmpro-qr-management-styles">
+    .farmpro-qr-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,48px);align-items:center;margin-top:18px}
+    .farmpro-qr-story .farmpro-qr-grid{grid-template-columns:1fr}
+    .farmpro-qr-comic{margin:0;max-width:560px;min-width:0}
+    .farmpro-qr-comic a,.farmpro-qr-comic img{display:block;width:100%;height:auto;border-radius:14px}
+    .farmpro-qr-comic a{overflow:hidden;box-shadow:0 10px 28px #14243c20}
+    .farmpro-qr-comic a:focus-visible{outline:3px solid #1f6c47;outline-offset:4px}
+    .farmpro-qr-comic figcaption{margin-top:8px;color:#4e6070;font-size:.9rem;text-align:center}
+    @media(max-width:680px){.farmpro-qr-story{grid-template-columns:1fr}.farmpro-qr-comic{justify-self:center;width:100%}}
     #qr-management,#qr-pricing{scroll-margin-top:100px}
     .farmpro-qr-hero-link{display:inline-block;margin-top:14px;color:#145e9a;font-weight:800;text-underline-offset:4px}
     .farmpro-qr-hero-link:hover{text-decoration:underline}
@@ -512,6 +520,11 @@
         <h2 id="qr-management-title">牛舎でQRを読み取り、<br>その場で牛の記録へ。</h2>
         <p class="section-intro">牛房や個体のQRコードを発行・印刷して掲示。スマホで読み取ると、対象の牛の情報へすぐに進めます。</p>
       </div>
+      <div class="farmpro-qr-story">
+        <figure class="farmpro-qr-comic" id="qr-comic">
+          <a href="farmpro-comic-pen-qr.webp" aria-label="牛房QRの4コマ漫画を拡大して読む"><img src="farmpro-comic-pen-qr.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="4コマ漫画。1 牛舎でさくらの前の記録を確認しようと思う。2 柵に貼った牛房QRをスマホで読む。3 牛房の一覧からさくらを選ぶ。4 牛のそばで個体カルテを確認する。" /></a>
+          <figcaption>牛房QRを読む → 牛を選ぶ → 個体カルテへ</figcaption>
+        </figure>
       <div class="farmpro-qr-grid">
         <article class="farmpro-qr-card">
           <h3>牛房QR</h3>
@@ -523,6 +536,7 @@
           <p>個体のQRを読み取って、その牛のカルテを表示。耳標番号や名号を確認し、繁殖・治療などの活動記録へ進めます。</p>
           <p>記録の追加・変更・削除は内容を確認して行えます。</p>
         </article>
+      </div>
       </div>
       <div class="farmpro-qr-next">
         <a class="btn btn-primary" href="#qr-pricing">QR管理オプションの料金を見る</a>
