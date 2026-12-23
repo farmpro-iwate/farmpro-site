@@ -30,7 +30,16 @@
   <link rel="stylesheet" href="styles.css?v=20260920-final" />
   <link rel="stylesheet" href="analysis.css?v=20261108" />
   <style id="line-signup-entry-styles">
-    .hero .hero-signup{margin-top:20px;width:min(100%,390px)}
+    .hero .hero-choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px;margin-top:20px;width:min(100%,390px)}
+    .hero .hero-choices .hero-signup{margin:0;min-width:0}
+    .hero .hero-choices summary,.hero .hero-demo-cta{width:100%;min-height:50px;padding:6px 10px;font-size:.94rem;text-align:center;line-height:1.4}
+    .hero .hero-demo-cta:focus-visible{outline:2px solid #1976d2;outline-offset:4px}
+    .hero .hero-choices .hero-signup[open]{grid-column:1/-1}
+    .hero .hero-choices:has(.hero-signup[open]) .hero-demo-cta{grid-column:1/-1}
+    @media(max-width:340px){.hero .hero-choices{grid-template-columns:1fr}}
+    .farmpro-test-details summary{cursor:pointer;width:fit-content;padding:4px 0;color:#245d8f;font-size:.88rem;font-weight:700;text-underline-offset:3px}
+    .farmpro-test-details summary:focus-visible{outline:2px solid #1976d2;outline-offset:3px}
+    .farmpro-test-details[open] summary{margin-bottom:6px}
     .hero .hero-signup summary{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45em;list-style:none;min-height:50px;text-align:center}
     .hero .hero-signup summary::-webkit-details-marker{display:none}
     .hero .hero-signup summary:focus-visible{outline:2px solid #1976d2;outline-offset:4px}
@@ -250,14 +259,17 @@
         <p class="farmer-made">和牛繁殖農家が作った管理アプリ</p>
         <h1 class="farmpro-hero-heading"><span class="farmpro-hero-phrase">牛の記録・分娩予定を</span><wbr><span class="farmpro-hero-phrase">スマホで</span></h1>
         <p class="hero-lead">繁殖雌牛10頭まで無料。クレジットカード不要。</p>
-        <details class="hero-signup">
+        <div class="hero-choices">
+          <details class="hero-signup">
           <summary class="btn btn-primary">無料で始める <span aria-hidden="true">›</span></summary>
           <div class="hero-actions">
             <a class="btn btn-outline" href="https://app.farmpro-app.jp/register">メールで無料登録</a>
             <a class="btn line-signup-cta" href="https://app.farmpro-app.jp/api/auth/line/start">LINEで無料登録</a>
           </div>
           <p class="signup-care-note">メールとLINEはどちらか一方で登録してください。</p>
-        </details>
+          </details>
+          <a class="btn btn-outline hero-demo-cta" href="demo.html">登録せずに試す</a>
+        </div>
         <a class="farmpro-qr-hero-link" href="#qr-management">牛房・個体・飼料QR管理（有料オプション）を見る</a>
       </div>
 
@@ -295,12 +307,15 @@
       </div>
       <div class="farmpro-access-card" id="android-test" aria-labelledby="android-test-title">
         <h2 class="farmpro-access-title" id="android-test-title">Android版の先行テスター募集</h2>
+        <details class="farmpro-test-details">
+          <summary>参加方法・募集詳細を見る（任意・無料）</summary>
         <p class="farmpro-access-note">Androidをお使いの方へ。一般公開前のアプリで、見本の牛1頭を登録・保存し、気づいた点を教えていただける方を募集しています。参加は任意・無料です。</p>
         <p class="farmpro-access-note">招待後、Google Playでテストへの参加を14日間続けてください。毎日起動する必要はありません。普段の記録は移さずにお試しください。</p>
         <div class="farmpro-access-links">
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSfnVbG6EPMSQDvdKe7K1wac4K_58nOxm9KlvoAIsaj_jm-HEA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Androidテストに申し込む（お問い合わせフォーム）</a>
         </div>
         <p class="farmpro-access-note">フォームの「困ったこと・ご要望」に「Androidテスト希望」、「連絡先」に返信用メールアドレスをご記入ください。メールアドレスはテストの案内・連絡に使います。</p>
+        </details>
       </div>
     </div>
   </section>
@@ -568,7 +583,7 @@
           <div class="badge">おすすめ</div><div class="plan">Standard</div>
           <div class="price"><b>2,750円</b><span>/月（税込）</span></div>
           <p>繁殖雌牛11〜50頭</p>
-          <ul><li>AI操作案内</li><li>クラウド保存</li><li>自動バックアップ</li><li>複数端末同期</li></ul>
+          <ul><li>AI操作案内</li><li>大切な記録をクラウドに保存</li><li>自動バックアップ</li><li>牛舎でスマホ入力、自宅のPCで確認（複数端末同期）</li></ul>
           <a class="btn btn-primary full" href="https://app.farmpro-app.jp/paid-plan?plan=standard">申し込む</a>
         </article>
         <article class="price-card">
