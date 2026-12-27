@@ -209,10 +209,11 @@
     .farmpro-qr-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,48px);align-items:center;margin-top:18px}
     .farmpro-qr-story .farmpro-qr-grid{grid-template-columns:1fr}
     .farmpro-qr-comic{margin:0;max-width:560px;min-width:0}
-    .farmpro-qr-comic a,.farmpro-qr-comic img{display:block;width:100%;height:auto;border-radius:14px}
-    .farmpro-qr-comic a{overflow:hidden;box-shadow:0 10px 28px #14243c20}
+    .farmpro-qr-comic > a,.farmpro-qr-comic img{display:block;width:100%;height:auto;border-radius:14px}
+    .farmpro-qr-comic > a{overflow:hidden;box-shadow:0 10px 28px #14243c20}
     .farmpro-qr-comic a:focus-visible{outline:3px solid #1f6c47;outline-offset:4px}
     .farmpro-qr-comic figcaption{margin-top:8px;color:#4e6070;font-size:.9rem;text-align:center}
+    .farmpro-qr-comic .farmpro-video-watch{min-height:44px;justify-content:center;max-width:100%;margin-top:2px;white-space:normal}
     @media(max-width:680px){.farmpro-qr-story{grid-template-columns:1fr}.farmpro-qr-comic{justify-self:center;width:100%}}
     #qr-management,#qr-pricing{scroll-margin-top:100px}
     .farmpro-qr-hero-link{display:inline-block;margin-top:14px;color:#145e9a;font-weight:800;text-underline-offset:4px}
@@ -520,7 +521,9 @@
       <div class="farmpro-qr-story">
         <figure class="farmpro-qr-comic" id="qr-comic">
           <a href="farmpro-comic-pen-qr.webp" aria-label="牛房QRの4コマ漫画を拡大して読む"><img src="farmpro-comic-pen-qr.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="4コマ漫画。1 牛舎でさくらの前の記録を確認しようと思う。2 柵に貼った牛房QRをスマホで読む。3 牛房の一覧からさくらを選ぶ。4 牛のそばで個体カルテを確認する。" /></a>
-          <figcaption>牛房QRを読む → 牛を選ぶ → 個体カルテへ</figcaption>
+          <figcaption>牛房QRを読む → 牛を選ぶ → 個体カルテへ<br>
+            <a class="farmpro-video-watch" href="https://youtube.com/shorts/eW9k9fH4Tuw" target="_blank" rel="noopener noreferrer">動画で見る（YouTube Shorts）<span aria-hidden="true">›</span></a>
+          </figcaption>
         </figure>
       <div class="farmpro-qr-grid">
         <article class="farmpro-qr-card">
