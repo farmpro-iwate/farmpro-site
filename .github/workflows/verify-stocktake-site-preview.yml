@@ -1,0 +1,73 @@
+name: Verify stocktake sales-site preview
+on:
+  push:
+    branches:
+      - test/site-stocktake-visual-20261227
+permissions:
+  contents: read
+jobs:
+  visual-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned preview browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/farmpro-browser" --no-save --package-lock=false --no-audit --no-fund --ignore-scripts playwright@1.55.1
+          "$RUNNER_TEMP/farmpro-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Verify preview locally without external requests
+        run: |
+          mkdir -p preview-screenshots
+          python3 -m http.server 4173 --bind 127.0.0.1 >"$RUNNER_TEMP/stocktake-preview-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:4173/ >/dev/null
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {chromium,webkit,devices}=await import(pathToFileURL(process.env.RUNNER_TEMP+'/farmpro-browser/node_modules/playwright/index.mjs').href);
+          const origin='http://127.0.0.1:4173';
+          for(const [label,engine,options] of [
+            ['desktop',chromium,{viewport:{width:1280,height:900}}],
+            ['iphone',webkit,devices['iPhone 13']],
+            ['android',chromium,devices['Pixel 7']],
+          ]){
+            const browser=await engine.launch({headless:true});
+            try{
+              const context=await browser.newContext({...options,serviceWorkers:'block'});
+              await context.route('**/*',route => new URL(route.request().url()).origin===origin ? route.continue() : route.abort());
+              const page=await context.newPage();
+              await page.goto(origin+'/',{waitUntil:'load'});
+              const qr=page.locator('#qr-management');
+              assert.equal(await qr.locator('article.farmpro-qr-card').count(),2);
+              for(const name of ['牛房QR','個体QR']) assert.ok(await qr.getByRole('heading',{name,exact:true}).isVisible());
+              assert.ok(!(await qr.innerText()).includes('飼料QR'));
+              assert.ok((await page.locator('#feed-qr').innerText()).includes('入庫・出庫・修正・棚卸'));
+              const pricing=page.locator('#qr-pricing');
+              assert.ok((await pricing.innerText()).includes('880円'));
+              assert.ok((await pricing.innerText()).includes('9,680円'));
+              assert.ok(!(await pricing.innerText()).includes('飼料QR'));
+              for(const [id,locator] of [['qr',qr],['pricing',pricing],['feed',page.locator('#feed-qr')]]){
+                const box=await locator.boundingBox();
+                assert.ok(box && box.x>=-1 && box.x+box.width<=page.viewportSize().width+1,label+' '+id+' fits');
+                await locator.screenshot({path:'preview-screenshots/'+label+'-'+id+'.png',animations:'disabled'});
+              }
+              await page.goto(origin+'/updates.html',{waitUntil:'load'});
+              const notice=page.locator('.card').filter({has:page.getByRole('heading',{name:'飼料在庫管理が使いやすくなりました',exact:true})});
+              assert.equal(await notice.count(),1);
+              assert.ok((await notice.innerText()).includes('月末棚卸も各飼料カードから行えます。'));
+              assert.equal(await page.getByText('飼料QR管理を追加しました',{exact:true}).count(),0);
+              await notice.screenshot({path:'preview-screenshots/'+label+'-notice.png',animations:'disabled'});
+              console.log('SALES_SITE_PREVIEW_PASS '+label);
+            }finally{await browser.close()}
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stocktake-sales-site-preview
+          path: preview-screenshots/
+          if-no-files-found: warn
